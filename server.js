@@ -18,6 +18,7 @@ const app = express();
     origin: [
       "http://localhost:5173",
       "http://192.168.1.23:5173",
+      "https://iq-frontend-one.vercel.app",
       "https://iqbalia-connect-frontend.onrender.com",
     ],
     credentials: true,
@@ -673,7 +674,7 @@ app.delete("/teachers/:id", async (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
 
