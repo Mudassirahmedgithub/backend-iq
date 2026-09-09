@@ -23,7 +23,7 @@ const holidaySchema = new mongoose.Schema({
     default: true,
   },
 
-  whatsappDisabled: {
+  whatsappServiceDisabled: {
     type: Boolean,
     default: true,
   },

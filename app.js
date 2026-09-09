@@ -4,6 +4,16 @@ const path = require("path");
 
 const corsOptions = require("./config/cors");
 
+const studentRoutes = require("./routes/studentRoute");
+const attendanceRoutes = require("./routes/attendanceRoute");
+const teacherRoutes = require("./routes/teacherRoute");
+const notificationRoutes = require("./routes/notificationRoute");
+const settingsRoutes = require("./routes/settingsRoute");
+const holidayRoutes = require("./routes/holidayRoute");
+const uploadRoutes = require("./routes/uploadRoute");
+
+const errorMiddleware = require("./middleware/errorMiddleware");
+
 const app = express();
 
 // ====================== MIDDLEWARE ======================
@@ -22,13 +32,25 @@ app.get("/", (req, res) => {
 
 // ====================== ROUTES ======================
 
+// ====================== ROUTES ======================
+
 app.use("/students", studentRoutes);
+
 app.use("/attendance", attendanceRoutes);
+
+app.use("/teacher", teacherRoutes);
 app.use("/teachers", teacherRoutes);
+
 app.use("/notifications", notificationRoutes);
+
 app.use("/settings", settingsRoutes);
+
 app.use("/holidays", holidayRoutes);
+
 app.use("/upload", uploadRoutes);
+
+// ====================== ERROR HANDLER ======================
+
 app.use(errorMiddleware);
 
 module.exports = app;
